@@ -655,6 +655,7 @@ guard_stop() {
 trust_guard() {
 	guard_stop
 	(
+		exec 1000>&-
 		local i=0 fp="" cur
 		while [ "$i" -lt 120 ] && { [ ! -s "$CA_CERT" ] || [ ! -s "$CA_KEY" ]; }; do
 			sleep 1
